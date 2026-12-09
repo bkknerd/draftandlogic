@@ -3,7 +3,6 @@ import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Reveal from '@/components/Reveal';
 import Iceberg from '@/components/Iceberg';
-import ScrollText from '@/components/ScrollText';
 import Link from 'next/link';
 import { getSite, getAreas, getCases, trim, SITE_URL } from '@/lib/content';
 import { org, ldJson, orgId } from '@/lib/schema';
@@ -31,8 +30,10 @@ export default function Studio() {
   // A stat only shows once it has a real value; the section hides until at least one does.
   const stats = (a.stats || []).filter((st) => st.value && String(st.value).trim());
   const facts = (a.facts || []).filter((f) => f.q && f.a);
-  // Client sites for the moving strip: the first screenshot of each case with one.
-  const reel = getCases().filter((c) => c.shots[0]);
+  // Client sites for the gallery, in the order listed in studio.json; each uses its first screenshot.
+  const gallery = (a.whatWeDo?.gallery || [])
+    .map((slug) => getCases().find((c) => c.slug === slug))
+    .filter((c) => c && c.shots[0]);
   const graph = [
     { '@type': 'AboutPage', '@id': url + '#webpage', url, name: a.heading, description: trim(a.description || a.lead, 158), inLanguage: 'en-US', about: { '@id': orgId } },
     org(),
@@ -61,50 +62,39 @@ export default function Studio() {
                 <h2 id="st-do-h" className="st-do-h">{a.whatWeDo.heading}</h2>
               </Reveal>
               <div className="st-do-row">
-                <Reveal delay={100}><p className="st-do-text">{a.whatWeDo.text}</p></Reveal>
+                {a.whatWeDo.text && <Reveal delay={100}><p className="st-do-text">{a.whatWeDo.text}</p></Reveal>}
                 {(a.whatWeDo.links || []).length > 0 && (
                   <Reveal delay={180} as="ul" className="st-do-links">
                     {a.whatWeDo.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
                   </Reveal>
                 )}
               </div>
+              {gallery.length > 0 && (
+                <div className="st-gallery">
+                  <ul className="st-gallery-grid" aria-label="Recent client sites">
+                    {gallery.map((c, i) => (
+                      <Reveal as="li" key={c.slug} delay={i * 90}>
+                        <Link href={`/work/${c.slug}/`}>
+                          <img src={c.shots[0].thumb} alt={c.shots[0].alt} loading="lazy" width="560" height="350" />
+                          <span>{c.label}</span>
+                        </Link>
+                      </Reveal>
+                    ))}
+                  </ul>
+                  {a.whatWeDo.galleryLink && (
+                    <p className="st-more"><Link href={a.whatWeDo.galleryLink.href}>{a.whatWeDo.galleryLink.label}</Link></p>
+                  )}
+                </div>
+              )}
             </div>
-            {reel.length > 0 && (
-              <div className="st-reel" aria-label="Recent client sites">
-                <ul className="st-reel-track">
-                  {[...reel, ...reel].map((c, i) => (
-                    <li key={`${c.slug}-${i}`} aria-hidden={i >= reel.length ? 'true' : undefined}>
-                      <Link href={c.slug ? `/work/${c.slug}/` : '/work/'} tabIndex={i >= reel.length ? -1 : undefined}>
-                        <img src={c.shots[0].thumb} alt={i >= reel.length ? '' : c.shots[0].alt} loading="lazy" width="560" height="350" />
-                        <span>{c.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </section>
         )}
 
-        {(a.manifesto || []).length > 0 && (
-          <section className="wrap st-mani" aria-label="What we believe">
-            <ScrollText className="st-mani-text" paragraphs={a.manifesto} />
+        {a.buildLink && (
+          <section className="wrap st-build-link" aria-label="Services">
+            <p className="st-more st-more-lg"><Link href={a.buildLink.href}>{a.buildLink.label}</Link></p>
           </section>
         )}
-
-        <section className="st-dark" aria-labelledby="ed-build-h">
-          <div className="wrap">
-            <h2 id="ed-build-h" className="st-dark-h">{s.services.heading}</h2>
-            <ul className="st-rows">
-              {s.services.levels.map((l) => (
-                <Reveal as="li" key={l.title}>
-                  <h3>{l.title}</h3>
-                  <p>{l.lead}{l.linkHref && <> <Link href={l.linkHref}>{l.linkText}</Link></>}</p>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
 
         {stats.length > 0 && (
           <section className="wrap st-stats" aria-labelledby="ed-stats-h">
@@ -129,20 +119,6 @@ export default function Studio() {
                 </Reveal>
               ))}
             </ol>
-          </section>
-        )}
-
-        {(a.values || []).length > 0 && (
-          <section className="wrap st-values" aria-labelledby="ed-values-h">
-            <h2 id="ed-values-h" className="cs-h2">{a.valuesHeading}</h2>
-            <div className="st-values-grid">
-              {a.values.map((v, i) => (
-                <Reveal key={v.title} delay={i * 80} className="st-value">
-                  <h3>{v.title}</h3>
-                  <p>{v.text}</p>
-                </Reveal>
-              ))}
-            </div>
           </section>
         )}
 
