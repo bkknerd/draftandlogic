@@ -1,6 +1,7 @@
 {
   "show": true,
   "heading": "Studio.",
+  "lead": "We’re Draft & Logic, a Wake Forest studio for the work behind the website: search, data, dashboards and the wiring between your tools.",
   "intro": "",
   "description": "Draft & Logic is a Wake Forest, NC studio building custom back ends, site search, analytics dashboards and integrations, with the code and accounts in your name.",
   "iceberg": {
@@ -30,7 +31,6 @@
   },
   "whatWeDo": {
     "heading": "Draft & Logic builds the systems behind your site.",
-    "text": "Anyone can put up a website. The hard part is what happens after someone lands: finding the right session on the first try, getting a sponsor’s form into your CRM before they close the tab, knowing which searches came up empty last week. That takes engineering, clean data and someone who actually reads the numbers.",
     "links": [
       {
         "label": "Work",
@@ -44,15 +44,21 @@
         "label": "Start a project",
         "href": "/#contact"
       }
-    ]
+    ],
+    "gallery": [
+      "nyias",
+      "namc",
+      "milo"
+    ],
+    "galleryLink": {
+      "label": "See all work",
+      "href": "/work/"
+    }
   },
-  "manifesto": [
-    "Search answers the easy questions now.",
-    "So the click has to count.",
-    "Fewer visitors. Better ones.",
-    "Not more pages. Fewer dead ends.",
-    "We build for the person who already knows what they want."
-  ],
+  "buildLink": {
+    "label": "See what we build.",
+    "href": "/#services"
+  },
   "statsHeading": "2026 results.",
   "statsNote": "Across client sites we launched or rebuilt in 2026. Source: Google Analytics 4.",
   "stats": [
@@ -96,25 +102,6 @@
       "text": "Speed, accessibility and security checked first. Then we watch the numbers."
     }
   ],
-  "valuesHeading": "How we work.",
-  "values": [
-    {
-      "title": "Hand over the keys.",
-      "text": "Code, design files, domain and every account are yours from day one. Leave whenever you like."
-    },
-    {
-      "title": "Skip the page builder.",
-      "text": "Hand-built pages load faster and break less. Your team still edits them in a minute."
-    },
-    {
-      "title": "Count what matters.",
-      "text": "A search that found nothing tells you more than a thousand pageviews."
-    },
-    {
-      "title": "Say it plainly.",
-      "text": "Written scopes, written quotes, no jargon. If something slips, you hear it from us first."
-    }
-  ],
   "factsHeading": "Good to know.",
   "facts": [
     {
@@ -122,21 +109,8 @@
       "a": "Yes. We often build the back end, search or dashboard while another team owns the design. Every endpoint is documented, so the handoff doesn’t depend on us."
     },
     {
-      "q": "Where does our data live?",
-      "a": "In your accounts: your analytics property, your database, your CRM. We work with delegated access, and when the project ends you remove it. Nothing sits in a studio account."
-    },
-    {
-      "q": "How do you decide what to track?",
-      "a": "We start from the decisions you make each week, then name the events that answer them, like a registration that was started and not finished, or a search that found nothing. That list is agreed before any tracking code is written."
-    },
-    {
-      "q": "Does a dashboard have to be custom?",
-      "a": "Not always. If Google Analytics and a Looker Studio report answer the question, we set those up and stop there. Custom is for when the numbers sit in more than one system."
-    },
-    {
       "q": "Do we have to replace our current site?",
       "a": "Not always. Search, a dashboard or an integration can often be added to the site and tools you already have. The audit tells you which way costs less."
     }
-  ],
-  "lead": "We’re Draft & Logic, a Wake Forest studio for the work behind the website: search, data, dashboards and the wiring between your tools."
+  ]
 }
